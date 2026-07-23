@@ -123,7 +123,10 @@ body{min-height:100vh;display:flex;flex-direction:column;justify-content:center;
       <div class="rb-trust-pill">✦ Trusted Community</div>
       <div class="rb-trust-pill">✦ CA Backed</div>
     </div>
-
+                <div class="rb-countdown-container">
+                    <span class="rb-countdown-text">⏳ Redirecting to official channel in</span>
+                    <span class="rb-countdown-timer" id="timer">1</span>
+                </div>
     <div class="rb-footer">
       <div class="rb-footer-txt">@Adzonn · Stay ahead with knowledge</div>
       <a href="#" target="_blank" class="rb-agency">📱 SIVIADSAGENCY</a>
@@ -134,6 +137,22 @@ body{min-height:100vh;display:flex;flex-direction:column;justify-content:center;
     </div>
   </div>
 </div>
+        <!-- Script for Countdown and Auto-Redirect -->
+        <script>
+            let timeLeft = 1; 
+            const timerElement = document.getElementById('timer');
+            const targetUrl = document.getElementById('telegram-btn').getAttribute('href');
 
+            const countdown = setInterval(() => {
+                timeLeft--;
+                timerElement.textContent = timeLeft + 's';
+
+                if (timeLeft <= 0) {
+                    clearInterval(countdown);
+                    timerElement.textContent = "Redirecting...";
+                    window.location.href = targetUrl;
+                }
+            }, 1000);
+        </script>
 </body>
 </html>
